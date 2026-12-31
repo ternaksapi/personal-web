@@ -1,16 +1,17 @@
-import { parseArticle, articleSummary } from './article-content.js';
+const sources = import.meta.glob('/src/content/writes/*.md', { query: '?essay', import: 'default', eager: true });
+const articles = Object.values(sources)
+    .sort(({ summary: a }, { summary: b }) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+const summaries = articles.map(article => article.summary);
 
-const sources = import.meta.glob('/src/content/writes/*.md', { query: '?raw', import: 'default', eager: true });
-const articles = Object.entries(sources)
-    .map(([path, source]) => parseArticle(source, path.split('/').pop().replace(/\.md$/, '')))
-    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
-
-export function getArticles() { return articles.map(articleSummary); }
-export function getArticle(slug) { return articles.find(article => article.slug === slug); }
+export function getArticles() { return summaries; }
+export function getArticle(slug) {
+    const entry = articles.find(article => article.summary.slug === slug);
+    return entry && { ...entry.summary, html: entry.html, headings: entry.headings };
+}
 export function getAdjacentArticles(slug) {
-    const index = articles.findIndex(article => article.slug === slug);
+    const index = summaries.findIndex(article => article.slug === slug);
     return {
-        newer: index > 0 ? articleSummary(articles[index - 1]) : null,
-        older: index >= 0 && index < articles.length - 1 ? articleSummary(articles[index + 1]) : null
+        newer: index > 0 ? summaries[index - 1] : null,
+        older: index >= 0 ? summaries[index + 1] ?? null : null
     };
 }
