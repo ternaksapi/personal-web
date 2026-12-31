@@ -9,7 +9,7 @@
     export let importedAt = null;
     let root;
     let svg;
-    let width = 900;
+    let width = 512;
     let activeIndex = Math.max(0, series.length - 1);
     let previousSeries = series;
     const decimal = new Intl.NumberFormat('en', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
@@ -44,7 +44,7 @@
             <div><i class="mileage-key"></i><strong data-mileage-value>{decimal.format(active.distance)}<small> km</small></strong><span>{active.count} {active.count === 1 ? 'run' : 'runs'}</span></div>
             <div><i class="pace-key"></i><strong data-pace-value>{paceLabel(active.paceSeconds)}<small> /km</small></strong><span>Moving pace</span></div>
         </div>
-        <svg class="progress-svg" bind:this={svg} viewBox={`0 0 ${width} ${chart.height}`} role="img" aria-label="Monthly running distance in kilometres and distance-weighted moving pace in minutes per kilometre" on:pointermove={inspect} on:pointerdown={inspect}>
+        <svg class="progress-svg" bind:this={svg} height={chart.height} viewBox={`0 0 ${width} ${chart.height}`} role="img" aria-label="Monthly running distance in kilometres and distance-weighted moving pace in minutes per kilometre" on:pointermove={inspect} on:pointerdown={inspect}>
             <desc>Distance bars and moving pace share the same monthly timeline. Lower pace values appear higher. Months without moving-time data are gaps in the pace line.</desc>
             <text x={chart.left} y="12" class="axis-title">Mileage<tspan dx="4">km</tspan></text>
             <text x={chart.left} y={chart.paceTitleY} class="axis-title">Moving pace<tspan dx="4">min/km</tspan></text>
@@ -79,21 +79,21 @@
 </section>
 
 <style>
-    .progress-chart { padding: 26px 0 24px; border-top: 1px solid var(--atlas-line); border-bottom: 1px solid var(--atlas-line); }
+    .progress-chart { padding: 1rem 0; border-block: 1px solid var(--atlas-line); }
     .progress-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .progress-heading h2 { margin: 0; font-size: 1.15rem; }
-    .progress-heading > span { font-size: 0.8rem; color: var(--atlas-muted); }
-    .chart-readout { display: grid; grid-template-columns: 140px 160px 160px; gap: 24px; align-items: center; margin: 24px 0 22px; min-height: 46px; }
-    .active-month { font-size: 1.1rem; }
-    .active-month small { display: block; font-size: 0.75rem; color: var(--atlas-muted); margin-top: 3px; }
-    .chart-readout > div { display: grid; grid-template-columns: 7px 1fr; gap: 3px 9px; align-items: center; }
+    .progress-heading > span { font-size: 0.75rem; color: var(--atlas-muted); }
+    .chart-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; align-items: start; margin: 0.75rem 0 1rem; }
+    .active-month { font-size: 1rem; line-height: 1.25rem; }
+    .active-month small { display: block; line-height: 1.125rem; }
+    .chart-readout > div { display: grid; grid-template-columns: 6px 1fr; column-gap: 6px; align-items: center; }
     .chart-readout i { width: 6px; height: 6px; border-radius: 50%; }
     .mileage-key { background: var(--atlas-green); }
     .pace-key { background: var(--atlas-orange); }
-    .chart-readout strong { font-size: 1.35rem; font-weight: 400; font-variant-numeric: tabular-nums; }
-    .chart-readout small { font-size: 0.8rem; color: var(--atlas-muted); margin-left: 3px; }
+    .chart-readout strong { font-size: 1rem; line-height: 1.25rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+    .chart-readout small { font-size: 0.75rem; color: var(--atlas-muted); }
+    .chart-readout strong small { margin-left: 0.1875rem; }
     .chart-readout div > span { grid-column: 2; font-size: 0.75rem; color: var(--atlas-muted); }
-    .progress-svg { width: 100%; height: 382px; overflow: visible; display: block; touch-action: pan-y; }
+    .progress-svg { width: 100%; overflow: visible; display: block; touch-action: pan-y; }
     .axis-title { font-family: system-ui, sans-serif; fill: var(--atlas-ink); font-size: 12px; }
     .axis-title tspan { fill: var(--atlas-muted); }
     .tick-label { fill: var(--atlas-muted); font-family: system-ui, sans-serif; font-size: 11px; font-variant-numeric: tabular-nums; }
@@ -105,22 +105,16 @@
     .hover-guide { stroke: var(--atlas-muted); opacity: 0.45; stroke-width: 1; stroke-dasharray: 2 4; pointer-events: none; }
     .mileage-marker { fill: var(--atlas-green); stroke: var(--atlas-paper); stroke-width: 2; pointer-events: none; }
     .pace-marker { fill: var(--atlas-orange); stroke: var(--atlas-paper); stroke-width: 2; pointer-events: none; }
-    .month-inspector { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .month-inspector { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
     .month-inspector input { width: 100%; min-width: 0; accent-color: var(--atlas-ink); height: 24px; background: transparent !important; }
     .step-button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--atlas-line); border-radius: 4px; flex: 0 0 auto; }
     .step-button:hover { background: var(--atlas-soft); }
     .step-button:disabled { opacity: 0.3; }
-    .chart-empty { padding: 80px 0; color: var(--atlas-muted) !important; }
+    .chart-empty { padding: 1.5rem 0; color: var(--atlas-muted) !important; }
     @keyframes grow-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     @keyframes trace-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .mileage-bar, .pace-line { animation: none; } }
-    @media (max-width: 600px) {
-        .progress-chart { padding-top: 22px; }
-        .progress-svg { height: 334px; }
-        .chart-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; margin: 18px 0; }
-        .active-month { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.95rem; }
-        .active-month small { margin-top: 0; }
-        .chart-readout strong { font-size: 1.2rem; }
+    @media (pointer: coarse) {
         .step-button { width: 44px; height: 44px; }
     }
 </style>

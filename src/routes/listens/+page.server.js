@@ -1,6 +1,7 @@
 import spotifySnapshot from '$lib/data/spotifyAlbums.json';
 import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { error } from '@sveltejs/kit';
+import { listeningPeriod, selectSummary } from '$lib/server/listening-period.js';
 const archives = import.meta.glob('/src/lib/data/listens-history/*.json');
 
 function compactStats(stats) {
@@ -55,6 +56,7 @@ async function liveSnapshot(fetch) {
 
     try {
         const response = await fetch(url, {
+            signal: AbortSignal.timeout(8000),
             headers: {
                 apikey: PUBLIC_SUPABASE_ANON_KEY,
                 Authorization: `Bearer ${PUBLIC_SUPABASE_ANON_KEY}`
@@ -107,18 +109,17 @@ function pageData(snapshot) {
 }
 
 export async function load({ fetch, setHeaders, url }) {
-    const currentYear = Number(new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date()));
-    const historyYears = Object.keys(archives).map(path => Number(path.match(/(\d{4})\.json$/)[1])).filter(year => year < currentYear).sort((a,b) => b-a);
-    const selectedYear = url.searchParams.has('year') ? Number(url.searchParams.get('year')) : currentYear;
-    const historical = selectedYear !== currentYear;
-    if (historical && !historyYears.includes(selectedYear)) error(404, 'Listening history is unavailable for this year');
-    const snapshot = historical
-        ? (await archives[`/src/lib/data/listens-history/${selectedYear}.json`]()).default
-        : await liveSnapshot(fetch) || spotifySnapshot;
+    const historyYears = Object.keys(archives).map(path => Number(path.match(/(\d{4})\.json$/)[1]));
+    const latest = await liveSnapshot(fetch) || spotifySnapshot;
+    const period = listeningPeriod(latest, historyYears, url.searchParams.get('year'));
+    if (!period) error(404, 'Listening history is unavailable for this year');
+    const archive = archives[`/src/lib/data/listens-history/${period.selectedYear}.json`];
+    const saved = archive ? (await archive()).default : null;
+    const { snapshot, spotifyArchive, stale } = selectSummary(latest, saved, period);
 
     setHeaders({
         'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600'
     });
 
-    return { ...pageData(snapshot), selectedYear, historical, years: [currentYear, ...historyYears] };
+    return { ...pageData(snapshot), ...period, spotifyArchive, stale, manualImport: snapshot.manualImport === true };
 }

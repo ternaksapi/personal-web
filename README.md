@@ -130,8 +130,10 @@ Run importer checks with `npm run runs:test`.
 ## Automatic listens sync
 
 The `/listens` page reads its latest prepared snapshot from
-`public.listens_snapshots` in Supabase. If that request fails, it falls back to
-`src/lib/data/spotifyAlbums.json`, so a Supabase outage does not break the page.
+`public.listens_snapshots` in Supabase. If that request fails, the page uses
+`src/lib/data/spotifyAlbums.json` and the saved yearly summaries. The newest
+available summary for the selected year wins. The page flags a sync delay
+after 12 hours and uses the year of the plays in Jakarta, even at New Year.
 
 The `sync-listens` Edge Function refreshes the snapshot from Last.fm. A
 Postgres Cron job invokes it at minute 17 every six hours. The function reuses
@@ -153,7 +155,10 @@ artwork for newly seen albums.
    npx supabase db push
    ```
 
-3. Add the Edge Function secrets. Use the existing values from `.env`:
+3. Add the Edge Function secrets. Use the existing values from `.env`.
+   If Last.fm returns HTTP 403 with error 33 on `user.getrecenttracks`,
+   the API key owner's account needs Last.fm Pro for that method. The last
+   saved summary remains available while access is unavailable.
 
    ```powershell
    npx supabase secrets set LASTFM_API_KEY=YOUR_VALUE LASTFM_USERNAME=YOUR_VALUE LASTFM_SYNC_MAX_PAGES=100 LISTENS_SYNC_MINUTES=30
@@ -188,7 +193,11 @@ for 2016–2025 come from the Spotify audio export, count entries with at least
 80 seconds played, and group estimated start times in Asia/Jakarta. This is an
 approximation, not Last.fm's duration-based scrobble rule. Only aggregate counts,
 top album/track names, artwork and links are published; raw export records are
-not included. Current-year data continues to use the live Supabase snapshot.
+not included. The saved 2026 summary combines 14,293 timestamped Last.fm
+plays through December 31 at 10:36 WIB with 3,262 Spotify plays from the
+July–September gap. The import excluded now-playing rows and duplicate
+records at page boundaries. For manual imports, `generatedAt` is the latest
+included play. The page shows this cutoff until a newer summary takes over.
 
 Regenerate archives with `node scripts/build-listens-archive.mjs "PATH_TO_EXPORT"`.
 The generator excludes the current year and includes the top 60 albums per year.

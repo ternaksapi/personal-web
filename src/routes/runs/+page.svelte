@@ -41,10 +41,14 @@
 </script>
 
 <svelte:head><title>Running | kalkalkal.xyz</title><meta name="description" content="My running progress in mileage, pace, and the occasional questionable run title." /></svelte:head>
-<div class="running-atlas">
-    <div class="header-width"><Header /></div>
+<div class="running-atlas w-full max-w-md md:max-w-lg">
+    <Header />
     <section class="runs-heading">
-        <div><p class="eyebrow">On foot, since {data.years?.[0] || new Date().getFullYear()}</p><h1>Running</h1><p class="intro">I like to run once in a while.</p></div>
+        <div>
+            <p class="eyebrow">On foot, since {data.years?.[0] || new Date().getFullYear()}</p>
+            <h1 class="text-2xl font-bold">Running</h1>
+            <p class="intro">I like to run once in a while.</p>
+        </div>
         <a class="archive-link" href="#run-journal">The journal <ArrowUpRight size={15}/></a>
     </section>
     {#if !runs.length}
@@ -100,76 +104,177 @@
 </div>
 
 <style>
-    .running-atlas { --atlas-paper: #fff; --atlas-ink: #191b1a; --atlas-muted: #656c68; --atlas-line: #dce0dc; --atlas-soft: #f1f4f1; --atlas-orange: #d34c1d; --atlas-green: #267b5d; width: 100%; max-width: 960px; color: var(--atlas-ink); letter-spacing: 0; }
-    :global([data-theme="dark"]) .running-atlas { --atlas-paper: #090b0a; --atlas-ink: #f1f3ef; --atlas-muted: #a5afa7; --atlas-line: #303831; --atlas-soft: #171e19; --atlas-orange: #f67b42; --atlas-green: #7abc9c; }
-    .running-atlas :global(p), .running-atlas :global(h1), .running-atlas :global(h2) { color: var(--atlas-ink); }
-    .header-width { max-width: 672px; margin-inline: auto; }
-    .runs-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 48px 0 26px; }
-    .eyebrow { font-size: 0.8rem; color: var(--atlas-muted) !important; margin: 0 0 8px; }
-    h1 { font-size: 2.5rem; line-height: 1.05; font-weight: 400; margin: 0; }
-    .intro { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.4; color: var(--atlas-muted) !important; }
-    .archive-link { display: inline-flex; align-items: center; gap: 4px; color: var(--atlas-muted) !important; font-size: 0.85rem; white-space: nowrap; padding-bottom: 4px; }
-    .period-controls { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--atlas-line); padding-bottom: 8px; }
-    .period-controls button { font-family: inherit; font-size: 0.85rem; padding: 7px 13px; border-radius: 3px; color: var(--atlas-muted); }
+    .running-atlas {
+        --atlas-paper: #fff;
+        --atlas-ink: #191b1a;
+        --atlas-muted: #656c68;
+        --atlas-line: #dce0dc;
+        --atlas-soft: #f1f4f1;
+        --atlas-orange: #d34c1d;
+        --atlas-green: #267b5d;
+        color: var(--atlas-ink);
+    }
+
+    :global([data-theme="dark"]) .running-atlas {
+        --atlas-paper: #090b0a;
+        --atlas-ink: #f1f3ef;
+        --atlas-muted: #a5afa7;
+        --atlas-line: #303831;
+        --atlas-soft: #171e19;
+        --atlas-orange: #f67b42;
+        --atlas-green: #7abc9c;
+    }
+
+    .running-atlas :global(h2) {
+        color: var(--atlas-ink);
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.375rem;
+    }
+
+    .runs-heading, .section-heading, .archive-pagination, .detail-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .runs-heading {
+        margin: 1.75rem 0 1rem;
+        flex-wrap: wrap;
+    }
+
+    .eyebrow, .section-heading > span, .archive-pagination, dt {
+        font-size: 0.75rem;
+    }
+
+    .eyebrow, .intro, .archive-link, .muted, .empty, .totals p {
+        color: var(--atlas-muted) !important;
+    }
+
+    .intro { margin-top: 0.25rem; }
+    .archive-link { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .archive-link:hover { text-decoration: underline; }
+
+    .period-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        border-bottom: 1px solid var(--atlas-line);
+        padding-bottom: 0.5rem;
+    }
+
+    .period-controls button {
+        font-family: inherit;
+        font-size: 0.8125rem;
+        padding: 0.25rem 0.625rem;
+        border-radius: 3px;
+        color: var(--atlas-muted);
+    }
+
     .period-controls button:hover { background: var(--atlas-soft); }
     .period-controls button.active { color: var(--atlas-paper) !important; background: var(--atlas-ink); }
-    .totals { display: flex; align-items: center; gap: 48px; padding: 22px 0; }
-    .totals strong { display: block; font-size: 1.65rem; font-weight: 400; line-height: 1.15; font-variant-numeric: tabular-nums; }
-    .totals strong span { font-size: 0.95rem; color: var(--atlas-muted); margin-left: 4px; }
-    .totals small { font-size: 0.78rem; color: var(--atlas-muted); display: block; margin-top: 3px; }
-    .totals p { font-size: 0.85rem; margin-left: auto; color: var(--atlas-muted) !important; }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-    .section-heading h2 { font-size: 1.15rem; margin: 0; }
-    .section-heading > span { font-size: 0.8rem; }
-    .muted { color: var(--atlas-muted) !important; }
-    .route-collection { padding-top: 32px; scroll-margin-top: 24px; }
-    .route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .route-print { text-align: left; border: 1px solid var(--atlas-line); border-radius: 5px; padding: 16px; background: var(--atlas-paper); display: grid; grid-template-rows: 20px 124px minmax(48px, auto) 24px; gap: 8px; min-width: 0; }
+
+    .totals {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 1rem 0;
+    }
+
+    .totals strong, dd {
+        display: block;
+        font-size: 1.125rem;
+        font-weight: 400;
+        line-height: 1.25;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .totals strong span, dd span, .totals small, dt {
+        font-size: 0.75rem;
+        color: var(--atlas-muted);
+    }
+
+    .totals strong span, dd span { margin-left: 0.1875rem; }
+    .totals small { display: block; }
+    .totals p { font-size: 0.75rem; margin-left: auto; }
+
+    .route-collection { padding-top: 1.25rem; scroll-margin-top: 1rem; }
+    .section-heading { margin-bottom: 0.75rem; }
+    .route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; }
+    .route-print {
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        gap: 0.375rem;
+        min-width: 0;
+        padding: 0.625rem;
+        text-align: left;
+        border: 1px solid var(--atlas-line);
+        border-radius: 4px;
+        background: var(--atlas-paper);
+    }
+
     .route-print:hover { background: var(--atlas-soft); border-color: var(--atlas-muted); }
-    .print-date { color: var(--atlas-muted); font-size: 0.75rem; }
-    .print-art { display: grid; place-items: center; color: var(--atlas-muted); overflow: hidden; }
-    .print-art .route-glyph { width: 100%; height: 120px; }
-    .route-glyph path { fill: none; stroke: var(--atlas-orange); stroke-width: 1.65px; stroke-linejoin: round; stroke-linecap: round; }
-    .missing-art { display: grid; justify-items: center; gap: 8px; font-size: 0.75rem; }
-    .print-title { font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
-    .print-meta { display: flex; align-items: end; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
+    .print-date, .missing-art { color: var(--atlas-muted); font-size: 0.75rem; }
+    .print-art { display: grid; place-items: center; height: 4.25rem; }
+    .route-glyph { width: 100%; height: 100%; min-height: 0; }
+    .route-glyph path {
+        fill: none;
+        stroke: var(--atlas-orange);
+        stroke-width: 1.5px;
+        vector-effect: non-scaling-stroke;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+    }
+    .missing-art { display: grid; justify-items: center; gap: 4px; }
+    .print-title { font-size: 0.875rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .print-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; font-size: 0.75rem; }
     .print-meta > span { color: var(--atlas-muted); }
-    .archive-pagination { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 24px; font-size: 0.8rem; }
-    .archive-pagination > div { display: flex; align-items: center; gap: 12px; }
-    .icon-button { width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid var(--atlas-line); border-radius: 4px; background: var(--atlas-paper); flex: 0 0 auto; }
+    .archive-pagination { margin-top: 1rem; }
+    .archive-pagination > div { display: flex; align-items: center; gap: 0.625rem; }
+    .icon-button {
+        width: 32px;
+        height: 32px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid var(--atlas-line);
+        border-radius: 4px;
+        background: var(--atlas-paper);
+        flex: 0 0 auto;
+    }
     .icon-button:hover { background: var(--atlas-soft); }
     .icon-button:disabled { opacity: 0.3; }
-    .empty { color: var(--atlas-muted) !important; padding: 40px 0; }
-    .run-dialog { width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 24px; border: 1px solid var(--atlas-line); border-radius: 6px; color: var(--atlas-ink); background: var(--atlas-paper); overscroll-behavior: contain; }
+    .empty { padding: 1.5rem 0; }
+
+    .run-dialog {
+        width: min(34rem, calc(100% - 2rem));
+        max-height: calc(100dvh - 3rem);
+        padding: 1rem;
+        border: 1px solid var(--atlas-line);
+        border-radius: 6px;
+        color: var(--atlas-ink);
+        background: var(--atlas-paper);
+        overscroll-behavior: contain;
+    }
     .run-dialog::backdrop { background: #0009; }
     :global(body:has(.run-dialog[open])) { overflow: hidden; }
-    .detail-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-    .detail-top p { padding-top: 8px; }
-    .run-dialog h2 { font-size: 1.5rem; line-height: 1.25; margin: 8px 0 24px; overflow-wrap: anywhere; }
-    .run-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
-    dt { font-size: 0.78rem; color: var(--atlas-muted); }
-    dd { font-size: 1.25rem; margin: 3px 0 0; font-variant-numeric: tabular-nums; }
-    dd span { font-size: 0.85rem; color: var(--atlas-muted); margin-left: 4px; }
-    .detail-map :global(.atlas-map) { height: 300px; }
-    @media (max-width: 760px) { .route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .totals { gap: 26px; } }
-    @media (max-width: 600px) {
-        .runs-heading { margin: 34px 0 22px; flex-wrap: wrap; }
-        h1 { font-size: 2rem; }
-        .archive-link { font-size: 0.8rem; }
-        .period-controls { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
-        .period-controls button { padding: 9px 7px; font-size: 0.8rem; min-height: 40px; }
-        .totals { display: grid; grid-template-columns: 1.4fr 0.8fr 1fr; gap: 16px 8px; }
-        .totals strong { font-size: 1.4rem; white-space: nowrap; }
-        .totals strong span { font-size: 0.8rem; }
+    .run-dialog h2 { margin: 0.5rem 0 1rem; overflow-wrap: anywhere; }
+    .run-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    dd { font-size: 1rem; }
+    .detail-map :global(.atlas-map) { height: 250px; }
+
+    @media (max-width: 510px) {
+        .period-controls { justify-content: space-between; gap: 0; }
+        .period-controls button { padding-inline: 0.375rem; }
+        .totals { justify-content: space-between; gap: 0.5rem; }
         .totals p { display: none; }
-        .section-heading h2 { font-size: 1.05rem; }
-        .route-grid { grid-template-columns: minmax(0, 1fr); }
-        .route-print { grid-template-rows: 20px 124px minmax(30px, auto) 24px; }
-        .icon-button { width: 40px; height: 40px; }
-        .run-dialog { padding: 18px; }
-        .run-dialog h2 { font-size: 1.25rem; }
-        .run-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .detail-map :global(.atlas-map) { height: 260px; }
+        .route-grid, .run-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .route-print { padding: 0.5rem; }
     }
-    @media (max-width: 360px) { .period-controls button { padding-inline: 5px; } .totals strong { font-size: 1.2rem; } }
+
+    @media (pointer: coarse) {
+        .period-controls button { min-height: 40px; }
+        .icon-button { width: 40px; height: 40px; }
+    }
 </style>

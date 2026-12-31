@@ -94,23 +94,17 @@
             gap: 0.75rem;
         }
 
+        .nav-strip { padding-block: .2rem; }
+    }
+
+    @media (max-width: 470px) {
         .nav-strip {
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            overscroll-behavior-x: contain;
-            padding-block: 0.2rem;
-            white-space: nowrap;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
+            display: grid;
+            grid-template-columns: repeat(3, max-content);
+            gap: .25rem .875rem;
+            justify-items: start;
         }
 
-        .nav-strip::-webkit-scrollbar {
-            display: none;
-        }
-
-        .nav-link,
-        .nav-separator {
-            flex: 0 0 auto;
-        }
+        .nav-separator { display: none; }
     }
 </style>

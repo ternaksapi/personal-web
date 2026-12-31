@@ -1,526 +1,282 @@
-<svelte:head>
-    <title>works</title>
-</svelte:head>
-
 <script>
-    import Header from "$lib/header.svelte";
-    import Polaroid from "$lib/Polaroid.svelte";
-    import ProjectCard from "$lib/ProjectCard.svelte";
+    import Header from '$lib/header.svelte';
+
+    const paragonPhotos = [
+        {
+            src: '/paragon1.jpeg', width: 960, height: 1280, rotation: -5,
+            alt: 'Haikal in front of the red ParagonCorp wall'
+        },
+        {
+            src: '/paragon2.jpeg', width: 1280, height: 720, rotation: 3,
+            alt: 'Paragon interns standing together at the office'
+        },
+        {
+            src: '/paragon3.jpeg', width: 720, height: 1280, rotation: -3,
+            alt: 'Haikal with the group at ParagonCorp'
+        }
+    ];
+
+    const superbankPhotos = [
+        {
+            src: '/supa1.jpeg', width: 720, height: 1280, rotation: 3,
+            alt: 'Haikal posing beside a green mascot at Superbank'
+        },
+        {
+            src: '/supa2.jpeg', width: 768, height: 1024, rotation: -5,
+            alt: 'Superbank group photo beneath the company’s S logo'
+        },
+        {
+            src: '/supa3.jpeg', width: 960, height: 1280, rotation: 5,
+            alt: 'Three colleagues posing playfully at Superbank'
+        }
+    ];
+
+    const ojkPhotos = [
+        {
+            src: '/ojk1.jpeg', width: 960, height: 1280, rotation: -3,
+            alt: 'Group photo under the OJK sign'
+        },
+        {
+            src: '/ojk2.jpeg', width: 960, height: 1280, rotation: 3,
+            alt: 'A group on stage at an OJK event'
+        },
+        {
+            src: '/ojk3.jpeg', width: 1280, height: 960, rotation: -4,
+            alt: 'Haikal and colleagues holding certificates at OJK'
+        }
+    ];
 </script>
 
-<div class="transition-all duration-[2000ms] h-full w-full sm:space-y-15 max-w-md space-y-10  sm:max-w-md md:max-w-lg lg:max-w-lg ">
-    <Header />
-    <section class="flex w-full max-w-lg flex-col items-start justify-between gap-x-10 gap-y-8 sm:flex-row print:flex-row">
-        <div class="space-y-4 flex-1">
-            <h1 class="text-2xl font-bold">
-                Muhammad Yusuf Haikal
-            </h1>
-            <!---->
-            <p class="max-w-md text-sm text-slate-300">
-                Computer Science Graduate
-            </p>
-            <!---->
-            <a class="align-baseline text-xs leading-none text-slate-500 transition-colors hover:text-slate-200" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Jakarta%2C%20Indonesia">
-                Jakarta, Indonesia
-                <!---->
-            </a>
-            <div class='flex flex-wrap gap-x-2 pt-1 text-sm text-slate-500 print:hidden'>
-                <div class='ring-offset-background focus-visible:ring-ring flex flex-col items-center justify-center whitespace-nowrap rounded-md text-sm font-medium text-slate-500 transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 sm:inline-flex print:hidden'>
-                    <a href="https://drive.google.com/file/d/1ykB4pjpQHVrI5mB_AYStJrc6oCgxsEoi/view?usp=sharing">
-                        [Resume]
-                        <!---->
-                    </a>
-                </div>
-                <div class=' ring-offset-background focus-visible:ring-ring inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50'>
-                    <a href="mailto:yusufhaikaln7@gmail.com">
-                        [Email]
-                        <!---->
-                    </a>
-                </div>
-                <div class='ring-offset-background focus-visible:ring-ring flex flex-col items-center justify-center whitespace-nowrap rounded-md text-sm font-medium text-slate-500 transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 sm:inline-flex print:hidden'>
-                    <a href="https://www.linkedin.com/in/muhammad-yusuf-haikal/">
-                        [LinkedIn]
-                        <!---->
-                    </a>
-                </div>
-                <div class='ring-offset-background focus-visible:ring-ring flex flex-col items-center justify-center whitespace-nowrap rounded-md text-sm font-medium text-slate-500 transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 sm:inline-flex print:hidden'>
-                    <a href="https://github.com/ternaksapi">
-                        [GitHub]
-                        <!---->
-                    </a>
-                </div>
-            </div>
-        </div>
-        <Polaroid 
-            src="front.jpg" 
-            alt="Muhammad Yusuf Haikal" 
-            rotation={3}
-            size="100px"
-        />
-    </section>
-    <article class="max-w-lg">
-        <section class="print-force-new-page flex min-h-0 scroll-mb-16 flex-col gap-y-3">
-            <h2 class="text-xl font-bold">Education</h2>
-            <div class="rounded-lg text-slate-100">
-                <div class="flex flex-col space-y-2">
-                    <div class="flex items-center justify-between gap-x-2 text-slate-400">
-                        <h3 class="text-lg font-semibold sm:text-lg">Universitas Indonesia</h3>
-                        <div class="hidden text-xs tabular-nums text-slate-500 sm:block sm:text-nowrap sm:text-sm">2022 - 2026</div>
-                    </div>
-                </div>
-                <div class="hover:none mt-2 text-sm text-xs text-slate-400">cGPA: 3.59</div>
-                <div class="hover:none mt-2 text-sm text-xs text-slate-500">Bachelor's Degree in Computer Science</div>
-                <div class="hover:none mt-2 text-sm text-xs text-slate-500">
-                    Undergraduate Thesis: Development of an Artificial Intelligence (AI) Metacognitive Coach Chatbot Feature for the K-Owl Learning Platform
-                </div>
-                <div class="hover:none flex items-center">
-                    <div class="hidden flex-wrap justify-start gap-1 py-2 sm:flex print:hidden">
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Foundations of Programming 1 
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Calculus 1
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Discrete Mathematics 1
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Introduction to Digital System
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Foundations of Programming 2
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Calculus 2
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Discrete Mathematics 2
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Scientific Writing & Research Methodology
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Introduction to Computer Organization
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Linear Algebra
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Platform Based Programming
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Operating System
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Data Structures and Algorithms
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Numerical Analysis
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Database
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Advanced Programming
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Human-Computer Interaction
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Statistics and Probability
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Automata and Theory of Languages
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Design and Analysis of Algorithms
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Computer Networks
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Introduction to Artificial Intelligence and Data Science
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Software Engineering
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Embedded System
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Deep Learning
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Data Mining
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Information Retrieval Systems
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </article>
- <article class="max-w-lg">
-    <section class="print-force-new-page flex min-h-0 scroll-mb-16 flex-col gap-y-3">
-        <h2 class="text-xl font-bold">Experience</h2>
-        <div class="rounded-lg text-slate-100">
-            <div class="flex flex-col space-y-2 mb-6">
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="inline-flex flex-wrap items-center justify-between gap-x-2 gap-y-2 font-semibold">
-                        <h3 class="gap-x-2 text-lg font-semibold sm:text-lg">ParagonCorp</h3>   
-                    </div>
-                </div>
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="flex flex-col">
-                        <h4 class="text-sm leading-none">Data Scientist Intern</h4>
-                        <p class="text-xs text-slate-500 mt-1">South Jakarta, Indonesia</p>
-                    </div>
-                    <div class="hidden text-nowrap text-xs tabular-nums text-slate-500 sm:block sm:text-sm">Apr 2026 - Jul 2026</div>
-                </div>
-                <div class="hover:none mt-2 text-xs text-slate-400">
-                    Built and deployed an AI market-intelligence pipeline that transforms TikTok beauty and personal-care videos into structured trend, product, commerce, and content-strategy signals. Also developed a human-in-the-loop keyword canonicalization system using embeddings, clustering, and reviewable decisions to clean noisy vocabularies while preserving emerging trends.
-                </div>
-                <div class="hover:none flex items-center">
-                    <div class="hidden flex-wrap justify-start gap-1 py-2 sm:flex print:hidden">
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            TikTok Intelligence
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Vertex AI
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Multimodal LLM
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Data Pipelines
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Embeddings
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Human-in-the-Loop
-                        </div>
-                    </div>
-                </div>
-                <div class="relative h-[200px] mt-4 mb-2 w-full">
-                    <div class="absolute left-0 top-[10px]">
-                        <Polaroid
-                            src="/paragon1.jpeg"
-                            alt="Haikal at the ParagonCorp office"
-                            rotation={-8}
-                            size="140px"
-                        />
-                    </div>
-                    <div class="absolute left-1/2 -translate-x-1/2 top-[25px]">
-                        <Polaroid
-                            src="/paragon2.jpeg"
-                            alt="Haikal with fellow Paragon Technology and Innovation interns"
-                            rotation={5}
-                            size="140px"
-                        />
-                    </div>
-                    <div class="absolute right-0 top-0">
-                        <Polaroid
-                            src="/paragon3.jpeg"
-                            alt="Paragon Technology and Innovation internship team"
-                            rotation={-3}
-                            size="140px"
-                        />
-                    </div>
-                </div>
-            </div>
-            <div class="flex flex-col space-y-2 mb-6">
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="inline-flex flex-wrap items-center justify-between gap-x-2 gap-y-2 font-semibold">
-                        <h3 class="gap-x-2 text-lg font-semibold sm:text-lg">Superbank</h3>   
-                    </div>
-                </div>
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="flex flex-col">
-                        <h4 class="text-sm leading-none">IT Audit Intern</h4>
-                        <p class="text-xs text-slate-500 mt-1">Jakarta, Indonesia</p>
-                    </div>
-                    <div class="hidden text-nowrap text-xs tabular-nums text-slate-500 sm:block sm:text-sm">Feb 2026 - Apr 2026</div>
-                </div>
-                <div class="hover:none mt-2 text-xs text-slate-400">
-                    Supported internal IT audit work by reviewing audit documentation and findings across banking technology processes, documenting Minutes of Meeting for audit sessions, and building a stronger understanding of core banking workflows and control environments.
-                </div>
-                <div class="hover:none flex items-center">
-                    <div class="hidden flex-wrap justify-start gap-1 py-2 sm:flex print:hidden">
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            IT Audit
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Banking Systems
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Internal Controls
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Audit Documentation
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            IT Infrastructure
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Compliance
-                        </div>
-                    </div>
-                </div>
-                <div class="relative h-[200px] mt-4 mb-2 w-full">
-                    <div class="absolute left-0 top-[10px]">
-                        <Polaroid 
-                            src="/supa1.jpeg" 
-                            alt="Superbank Internship" 
-                            rotation={-8}
-                            size="140px"
-                        />
-                    </div>
-                    <div class="absolute left-1/2 -translate-x-1/2 top-[25px]">
-                        <Polaroid 
-                            src="/supa2.jpeg" 
-                            alt="Superbank Internship" 
-                            rotation={5}
-                            size="140px"
-                        />
-                    </div>
-                    <div class="absolute right-0 top-0">
-                        <Polaroid 
-                            src="/supa3.jpeg" 
-                            alt="Superbank Internship" 
-                            rotation={-3}
-                            size="140px"
-                        />
-                    </div>
-                </div>
-            </div>
-            <div class="flex flex-col space-y-2 mb-6">
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="inline-flex flex-wrap items-center justify-between gap-x-2 gap-y-2 font-semibold">
-                        <h3 class="gap-x-2 text-lg font-semibold sm:text-lg">Otoritas Jasa Keuangan</h3>   
-                    </div>
-                </div>
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="flex flex-col">
-                        <h4 class="text-sm leading-none">Junior Supervisor, Digital Services and Cybersecurity Specialist Group</h4>
-                        <p class="text-xs text-slate-500 mt-1">Jakarta, Indonesia</p>
-                    </div>
-                    <div class="hidden text-nowrap text-xs tabular-nums text-slate-500 sm:block sm:text-sm">July 2025 - November 2025</div>
-                </div>
-                <div class="hover:none mt-2 text-xs text-slate-400">
-                    Built a Cloud Audit System with RAG pipeline for regulatory compliance across AWS, GCP, and Azure, enabling accurate evidence lookups from cloud documentation. Developed a comprehensive Cloud Security Checklist consolidating major compliance frameworks. Additionally created machine learning prototypes for credit scoring to explore modeling approaches and interpretability.
-                </div>
-                <div class="hover:none flex items-center">
-                    <div class="hidden flex-wrap justify-start gap-1 py-2 sm:flex print:hidden">
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Cloud
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Cybersecurity
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            RAG
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            AWS
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            GCP
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Azure
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Credit Scoring
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Crypto/Digital Assets
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Regulatory Compliance
-                        </div>
-                    </div>
-                </div>
-                <div class="relative h-[200px] mt-4 mb-2 w-full">
-                    <div class="absolute left-0 top-[10px]">
-                        <Polaroid 
-                            src="/ojk1.jpeg" 
-                            alt="OJK Internship" 
-                            rotation={-8}
-                            size="140px"
-                        />
-                    </div>
-                    <div class="absolute left-1/2 -translate-x-1/2 top-[25px]">
-                        <Polaroid 
-                            src="/ojk2.jpeg" 
-                            alt="OJK Internship" 
-                            rotation={5}
-                            size="140px"
-                        />
-                    </div>
-                    <div class="absolute right-0 top-0">
-                        <Polaroid 
-                            src="/ojk3.jpeg" 
-                            alt="OJK Internship" 
-                            rotation={-3}
-                            size="140px"
-                        />
-                    </div>
-                </div>
-            </div>
-            <div class="flex flex-col space-y-2 mb-6">
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="inline-flex flex-wrap items-center justify-between gap-x-2 gap-y-2 font-semibold">
-                        <h3 class="gap-x-2 text-lg font-semibold sm:text-lg">Faculty of Computer Science, Universitas Indonesia</h3>   
-                    </div>
-                </div>
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="flex flex-col">
-                        <h4 class="text-sm leading-none">Teaching Assistant of Advanced Programming</h4>
-                        <p class="text-xs text-slate-500 mt-1">Depok, Indonesia</p>
-                    </div>
-                    <div class="hidden text-nowrap text-xs tabular-nums text-slate-500 sm:block sm:text-sm">Jan 2025 - Jun 2025</div>
-                </div>
-                <div class="hover:none mt-2 text-xs text-slate-400">
-                    Assisted the lecturer in teaching the course, supported students with their assignments, and provided feedback on their group projects.
-                </div>
-                <div class="hover:none flex items-center">
-                    <div class="hidden flex-wrap justify-start gap-1 py-2 sm:flex print:hidden">
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Coding Standards
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Continuous Integration & DevOps
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Maintainability
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            OO Principles
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Test Driven Development & Refactoring
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Concurrency
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Design Patterns
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Software Architecture
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            High-Level Networking
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Asynchronous Programming
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Deployment & Monitoring
-                        </div>
-                    </div>
-                </div>
-            </div>
+<svelte:head>
+    <title>Works · Muhammad Yusuf Haikal</title>
+</svelte:head>
 
-            <div class="flex flex-col space-y-2"> 
-                <div class="flex items-start justify-between gap-x-2 gap-y-2 text-slate-400">
-                    <div class="flex flex-col">
-                        <h4 class="text-sm leading-none">Teaching Assistant of Automata and Theory of Languages, International Program</h4>
-                        <p class="text-xs text-slate-500 mt-1">Depok, Indonesia</p>
-                    </div>
-                    <div class="hidden text-nowrap text-xs tabular-nums text-slate-500 sm:block sm:text-sm">Aug 2024 - Dec 2024</div>
-                </div>
-                <div class="hover:none mt-2 text-xs text-slate-400">
-                   Under Ir. Suryana Setiawan, M.Sc., Ph.D., I assisted with the course and provided assignment feedback to 36 international program students in Automata and Theory of Languages.
-                </div>
-                <div class="hover:none flex items-center">
-                    <div class="hidden flex-wrap justify-start gap-1 py-2 sm:flex print:hidden">
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Strings, Languages, and Operations
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Regular Languages
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Regular Expressions
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Deterministic Finite Automata
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Non-Deterministic Finite Automata
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Kleene's Theorem
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Pumping Lemma
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Context-Free Grammars
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Pushdown Automata
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Turing Machines
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Context-Free Languages
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Chomsky Hierarchy
-                        </div>
-                        <div class="focus:ring-ring inline-flex items-center text-nowrap rounded-md border border-transparent bg-slate-700 bg-opacity-50 px-2 py-0.5 align-middle text-xs font-semibold text-slate-400 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
-                            Decision Problems
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</article>
-<article class="max-w-lg">
-    <section class="print-force-new-page flex min-h-0 scroll-mb-16 flex-col gap-y-3">
-        <h2 class="text-xl font-bold">Projects</h2>
-        <div class="flex flex-col space-y-2">
-            <ProjectCard 
-                title="Stocksboard"
-                description="A Python-based stock screening and backtesting platform that combines technical analysis, machine learning optimization techniques, and interactive visualization to find profitable swing trading opportunities in IDX stocks."
-                previewImage="/sb.png"
-            />
-            <ProjectCard 
-                title="Heat-Safe Route Generator"
-                description="A route-planning tool that calculates safer walking paths by integrating temperature data, heat-risk indices, and geospatial mapping. The system recommends alternative routes that minimize heat exposure, improving user comfort and safety in hot environments."
-                href="http://ristek.link/heatsafe"
-                previewImage="/hs.png"
-            />
-            <ProjectCard 
-                title="Cloud Audit Dashboard"
-                description="A monitoring dashboard that automates cloud asset auditing by aggregating configuration, compliance, and usage data from multiple cloud services. Built to help users identify misconfigurations, track security posture, and generate real-time insights for governance and operational decisions."
-                href="https://ristek.link/cloudaudit"
-            />
-            <ProjectCard 
-                title="AI Report Generator"
-                description="Developed a Next.js-based AI report generator for Klinik Pintar, utilizing RAG with PostgreSQL, pgvector, and Google text embeddings to enable business analysts to create schema-driven reports."
-                href="https://ristek.link/aireport"
-                previewImage="/kp.png"
-            />
-            <ProjectCard 
-                title="Food Commodity Price Forecasting Model"
-                description="Developed a time series model using LightGBM to predict food commodity prices across Indonesian provinces, integrating Google Trends and weather data."
-                href="https://ristek.link/datividia9"
-                previewImage="/fc.png"
-            />
-            <ProjectCard 
-                title="Tanam"
-                description="Led a team to design Tanam, a digital solution for farmers to adapt to climate change, using user research, personas, and high-fidelity prototypes."
-                href="http://ristek.link/TanamPrototype"
-                previewImage="/phone placeholder.png"
-            />
-        </div>
-    </section>
-</article>
+{#snippet photoStrip(photos)}
+    <div class="photos">
+        {#each photos as photo (photo.src)}
+            <figure style:--rotation="{photo.rotation}deg">
+                <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    decoding="async"
+                />
+            </figure>
+        {/each}
+    </div>
+{/snippet}
+
+<div class="works w-full max-w-md space-y-7 md:max-w-lg">
+    <Header />
+
+    <header class="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h1 class="text-2xl font-bold">Work, so far</h1>
+        <a href="https://drive.google.com/file/d/1ykB4pjpQHVrI5mB_AYStJrc6oCgxsEoi/view?usp=sharing" target="_blank" rel="noopener noreferrer">[Résumé ↗]</a>
+    </header>
+
+    <ol class="timeline" aria-label="Work experience, newest first">
+        <li>
+            <p class="date">Right now</p>
+            <h2>SPX Express <span>Product + Engineering at SPX, Shopee Apprentice Program</span></h2>
+            <p class="description">turns out parcels need software too</p>
+        </li>
+        <li>
+            <p class="date">Apr – Jul 2026</p>
+            <h2>ParagonCorp <span>Data Scientist Intern</span></h2>
+            <p class="description">taught LLMs to watch <abbr title="beauty and personal care">BPC</abbr> videos</p>
+            {@render photoStrip(paragonPhotos)}
+        </li>
+        <li>
+            <p class="date">Feb – Apr 2026</p>
+            <h2>Superbank <span>IT Audit Intern</span></h2>
+            <p class="description">asked the bank to show its work</p>
+            {@render photoStrip(superbankPhotos)}
+        </li>
+        <li>
+            <p class="date">Jul – Nov 2025</p>
+            <h2>Otoritas Jasa Keuangan <span>Junior Supervisor · Digital Services and Cybersecurity Specialist Group</span></h2>
+            <p class="description">asked three clouds for their paperwork</p>
+            {@render photoStrip(ojkPhotos)}
+        </li>
+        <li>
+            <p class="date">Aug 2024 – Jun 2025</p>
+            <h2>Universitas Indonesia <span>Teaching Assistant · Faculty of Computer Science</span></h2>
+            <p class="description">read state machines for a semester, then other people’s code</p>
+        </li>
+    </ol>
+
+    <div class="more">
+        <section>
+            <h2>Projects</h2>
+            <ul>
+                <li>Stocksboard</li>
+                <li><a href="http://ristek.link/heatsafe" target="_blank" rel="noopener noreferrer">Heat-Safe Route Generator ↗</a></li>
+                <li><a href="https://ristek.link/cloudaudit" target="_blank" rel="noopener noreferrer">Cloud Audit Dashboard ↗</a></li>
+                <li><a href="https://ristek.link/aireport" target="_blank" rel="noopener noreferrer">AI Report Generator ↗</a></li>
+                <li><a href="https://ristek.link/datividia9" target="_blank" rel="noopener noreferrer">Food Commodity Price Forecasting ↗</a></li>
+                <li><a href="http://ristek.link/TanamPrototype" target="_blank" rel="noopener noreferrer">Tanam ↗</a></li>
+            </ul>
+        </section>
+        <section>
+            <h2>Education</h2>
+            <p>Computer Science<br />Universitas Indonesia<br />2022–2026</p>
+        </section>
+    </div>
+
+    <div class="flex flex-wrap gap-x-3 print:hidden">
+        <a href="mailto:yusufhaikaln7@gmail.com">[Email]</a>
+        <a href="https://www.linkedin.com/in/muhammad-yusuf-haikal/">[LinkedIn]</a>
+        <a href="https://github.com/ternaksapi">[GitHub]</a>
+    </div>
 </div>
+
+<style>
+    .works {
+        --muted: #525d6c;
+        --line: #b5bdc8;
+        --frame: #fafafa;
+        --shadow: 1px 3px 6px rgb(0 0 0 / 18%), 0 0 1px rgb(0 0 0 / 45%);
+    }
+
+    :global([data-theme="dark"]) .works {
+        --muted: #b1bccb;
+        --line: #586271;
+        --frame: #1f1f1f;
+        --shadow: 0 0 1px rgb(255 255 255 / 65%), 0 4px 20px rgb(147 197 253 / 18%);
+    }
+
+    .date, .description {
+        color: var(--muted);
+    }
+
+    a:hover, .more a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .timeline li {
+        position: relative;
+        padding-left: 1.625rem;
+        break-inside: avoid;
+    }
+
+    .timeline li:not(:last-child) {
+        padding-bottom: 1.625rem;
+    }
+
+    .timeline li:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: calc(0.6875rem + 3px);
+        height: calc(100% - 7px);
+        width: 1px;
+        background: var(--line);
+    }
+
+    .timeline li::after {
+        content: '';
+        position: absolute;
+        top: calc(0.6875rem - 4px);
+        left: 5px;
+        width: 7px;
+        height: 7px;
+        border: 1px solid var(--muted);
+    }
+
+    .timeline li:first-child::after {
+        border-color: currentColor;
+        background: currentColor;
+    }
+
+    .date {
+        float: right;
+        margin-left: 0.75rem;
+        font-size: 0.75rem;
+        line-height: 1.375rem;
+    }
+
+    .timeline h2 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.375rem;
+    }
+
+    .timeline h2 span {
+        display: block;
+        margin-top: 0.125rem;
+        font-size: 0.875rem;
+        line-height: 1.125rem;
+        text-wrap: pretty;
+    }
+
+    .description {
+        font-size: 0.8125rem;
+        line-height: 1.125rem;
+        margin-top: 0.25rem;
+        text-wrap: pretty;
+    }
+
+    .photos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3%;
+        max-width: 23rem;
+        margin: 1rem 0.375rem 0.25rem;
+    }
+
+    figure {
+        position: relative;
+        transform-origin: 50% 10%;
+        transform: rotate(var(--rotation));
+        background-color: var(--frame);
+        padding: 0.25rem;
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    figure img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    figure:nth-child(2) {
+        top: 5px;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        figure:hover {
+            z-index: 1;
+            transform: scale(1.05);
+        }
+    }
+
+    .more {
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 1rem;
+        line-height: 1.45;
+    }
+
+    .more h2 {
+        font-size: 1.25rem;
+        line-height: 1.2;
+        margin-bottom: 0.375rem;
+    }
+
+    @media (max-width: 500px) {
+        figure {
+            padding: 0.1875rem;
+        }
+
+        .more {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

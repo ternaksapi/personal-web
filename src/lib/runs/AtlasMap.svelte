@@ -34,7 +34,7 @@
                 const [leaflet] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
                 if (disposed) return;
                 L = leaflet.default;
-                map = L.map(container, { center: [-2.5, 118], zoom: 4, zoomControl: false, scrollWheelZoom: false, preferCanvas: true, attributionControl: true, zoomAnimation: false, fadeAnimation: false });
+                map = L.map(container, { center: [-2.5, 118], zoom: 4, zoomControl: false, scrollWheelZoom: false, attributionControl: true, zoomAnimation: false, fadeAnimation: false });
                 map.attributionControl.setPrefix(false);
                 layers = L.layerGroup().addTo(map);
                 resize = new ResizeObserver(() => {
@@ -78,8 +78,17 @@
 
     function fit(segments) {
         const points = segments.flat();
-        if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [35, 35], maxZoom: 17, animate: false });
-        else map.setView([-2.5, 118], 4, { animate: false });
+        if (points.length > 1) {
+            // Leave room for the route label at the top and the controls on the right.
+            map.fitBounds(L.latLngBounds(points), {
+                paddingTopLeft: [16, 52],
+                paddingBottomRight: [60, 24],
+                maxZoom: 17,
+                animate: false
+            });
+        } else {
+            map.setView([-2.5, 118], 4, { animate: false });
+        }
     }
     function renderRuns(values) {
         if (!layers) return;

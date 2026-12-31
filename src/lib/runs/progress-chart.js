@@ -2,13 +2,14 @@ import { scaleBand, scaleLinear, line, curveMonotoneX, bisector } from 'd3';
 import { MONTHS } from './atlas.js';
 
 export function progressChart(series, width) {
-    const compact = width < 600;
     const left = 46;
     const right = Math.max(left + 10, width - 12);
-    const mileageTop = 28;
-    const mileageBottom = compact ? 134 : 150;
-    const paceTop = compact ? 194 : 222;
-    const paceBottom = compact ? 300 : 346;
+    const plotHeight = 80;
+    const mileageTop = 26;
+    const mileageBottom = mileageTop + plotHeight;
+    const paceTitleY = mileageBottom + 28;
+    const paceTop = paceTitleY + 14;
+    const paceBottom = paceTop + plotHeight;
     const x = scaleBand(series.map(item => item.key), [left, right]).padding(0.25);
     const mileage = scaleLinear([0, Math.max(1, ...series.map(item => item.distance))], [mileageBottom, mileageTop]).nice(3);
     const paces = series.map(item => item.paceSeconds).filter(value => value !== null && Number.isFinite(value));
@@ -38,7 +39,7 @@ export function progressChart(series, width) {
     }));
     return {
         rows, left, right, mileageTop, mileageBottom, paceTop, paceBottom,
-        height: compact ? 334 : 382, paceTitleY: compact ? 176 : 202, monthTickY: compact ? 326 : 374,
+        height: paceBottom + 28, paceTitleY, monthTickY: paceBottom + 21,
         mileageTicks: mileage.ticks(3).map(value => ({ value, y: mileage(value) })),
         paceTicks: paceTicks.map(value => ({ value, y: pace(value) })), ticks,
         pacePath: line().defined(row => row.paceY !== null).x(row => row.center).y(row => row.paceY).curve(curveMonotoneX)(rows) || '',

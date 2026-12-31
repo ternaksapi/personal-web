@@ -110,17 +110,17 @@
     <title>reads</title>
 </svelte:head>
 
-<div class="reads-shell transition-all duration-[2000ms] h-full w-full sm:space-y-15 max-w-md space-y-10 sm:max-w-md md:max-w-xl lg:max-w-2xl">
+<div class="reads-shell transition-all duration-[2000ms] h-full w-full max-w-md space-y-7 md:max-w-lg">
     <Header />
 
     <div class="flex h-full w-full flex-col items-start">
-        <h1 class="text-3xl font-bold mb-4">Reading List</h1>
+        <h1 class="text-2xl font-bold mb-1">Reading List</h1>
 
-        <div class="reads-intro mb-6 text-sm leading-relaxed">
+        <div class="reads-intro mb-4 text-sm leading-relaxed">
             <p>A shelf of things I found worth keeping around. The summaries are intentionally short; the note is the part that says why it stuck.</p>
         </div>
 
-        <div class="shelf-controls w-full mb-8 space-y-4">
+        <div class="shelf-controls w-full mb-5 space-y-3">
             <label for="read-search" class="sr-only">Search the reading list</label>
             <input
                 id="read-search"
@@ -297,7 +297,7 @@
 
     .shelf-controls {
         border-block: 1px solid var(--line);
-        padding-block: 1rem;
+        padding-block: .75rem;
     }
 
     .shelf-search {
@@ -305,7 +305,7 @@
         border-radius: 0.375rem;
         background: var(--card) !important;
         color: var(--ink) !important;
-        padding: 0.75rem 1rem;
+        padding: .5rem .75rem;
         outline: none;
     }
 
@@ -333,8 +333,8 @@
         border-radius: 0.375rem;
         background: var(--card);
         color: var(--muted) !important;
-        padding: 0.35rem 0.7rem;
-        font-size: 0.875rem;
+        padding: 0.35rem 0.55rem;
+        font-size: 0.8125rem;
         line-height: 1.3;
         white-space: nowrap;
         transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -356,7 +356,9 @@
 
     .read-stack {
         display: grid;
-        gap: 1.15rem;
+        gap: 1rem;
+        grid-template-columns: minmax(0, 1fr);
+        overflow-wrap: anywhere;
     }
 
     .read-card {
@@ -367,7 +369,7 @@
         background: linear-gradient(180deg, var(--card), var(--card-soft));
         box-shadow: 0 16px 34px -28px var(--shadow);
         color: var(--ink);
-        padding: 1.15rem;
+        padding: .875rem;
         transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
@@ -438,9 +440,10 @@
     }
 
     .read-title {
-        margin: 0.95rem 0 0.35rem;
+        margin: .5rem 0 .25rem;
         color: var(--ink);
-        font-size: 1.35rem;
+        font-size: 1.125rem;
+        font-weight: 600;
         line-height: 1.22;
     }
 
@@ -457,15 +460,15 @@
     }
 
     .read-author {
-        margin: 0 0 0.9rem;
+        margin: 0 0 .5rem;
         color: var(--muted) !important;
-        font-size: 0.95rem;
+        font-size: .8125rem;
     }
 
     .read-summary {
         margin: 0;
         color: var(--ink) !important;
-        font-size: 0.98rem;
+        font-size: .875rem;
         line-height: 1.58;
     }
 
@@ -474,13 +477,13 @@
         z-index: 2;
         float: right;
         width: min(42%, 22rem);
-        margin: -2.45rem 0 0.9rem 1.2rem;
+        margin: -2rem 0 .6rem .875rem;
         border: 1px solid rgba(120, 92, 30, 0.2);
         border-radius: 0.25rem;
         background: var(--note-paper);
         box-shadow: 0 14px 22px -18px rgba(0, 0, 0, 0.42);
         color: var(--note-ink);
-        padding: 0.75rem 0.9rem;
+        padding: .625rem .75rem;
         transform: rotate(-1.2deg);
     }
 
@@ -509,7 +512,7 @@
 
     .saved-note p:last-child {
         margin: 0;
-        font-size: 0.9rem;
+        font-size: .8125rem;
         line-height: 1.45;
     }
 
@@ -517,7 +520,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.45rem;
-        margin-top: 1.15rem;
+        margin-top: .75rem;
         color: var(--muted);
         font-size: 0.72rem;
     }
@@ -527,6 +530,13 @@
         border-radius: 0.25rem;
         padding: 0.18rem 0.45rem;
         color: var(--muted) !important;
+    }
+
+    .pagination-row {
+        max-width: 100%;
+        flex-wrap: wrap;
+        row-gap: .5rem;
+        align-self: center;
     }
 
     .pagination-row button {
@@ -544,13 +554,9 @@
     }
 
     @media (max-width: 640px) {
-        .read-card {
-            padding: 1rem;
-        }
-
         .read-card.has-note {
             display: block;
-            margin-top: 1.9rem;
+            margin-top: 1.4rem;
             padding-top: 1rem;
         }
 
@@ -565,9 +571,6 @@
             padding: 0.7rem 0.8rem;
         }
 
-        .read-title {
-            font-size: 1.2rem;
-            line-height: 1.24;
-        }
+        .pagination-row button { min-width: 1.7rem; padding-inline: .35rem; }
     }
 </style>

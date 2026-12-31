@@ -59,34 +59,15 @@
         return album.artists?.join(', ') || 'Unknown artist';
     }
 
-    function sourceLabel(album) {
-        const ranges = album.timeRanges || [];
-
-        if (album.lastfmScrobbles) return `${album.lastfmPeriodLabel || 'period'} album`;
-        if (ranges.includes('short_term')) return 'recent rotation';
-        if (ranges.includes('medium_term')) return 'six month rotation';
-        if (ranges.includes('long_term')) return 'long rotation';
-        if (album.lastPlayedAt) return 'recently played';
-
-        return 'saved from Spotify';
-    }
-
     function formattedDate(value) {
         if (!value) return '';
 
         return new Date(value).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'short',
-            day: 'numeric'
+            day: 'numeric',
+            timeZone: 'Asia/Jakarta'
         });
-    }
-
-    function listeningSummary(stats) {
-        if (!stats?.year?.scrobbles) {
-            return 'A recent snapshot of what has been in rotation.';
-        }
-
-        return `${stats.year.periodLabel}: ${formatNumber(stats.year.scrobbles)} listens across ${formatNumber(stats.year.tracks)} unique tracks and ${formatNumber(stats.year.artists)} unique artists.`;
     }
 
     function formatNumber(value) {
@@ -101,31 +82,16 @@
         return album.spotifyUrl ? 'Open on Spotify' : 'Open on Last.fm';
     }
 
-    function topArtistLine(stats) {
-        if (!stats?.year?.topArtist) return '';
-
-        return `${stats.year.topArtist.artistName} leads this period (${formatNumber(stats.year.topArtist.scrobbles)} listens).`;
-    }
-
     function barHeight(month) {
         return `${0.45 + (month?.intensity || 0) * 3.4}rem`;
     }
 
-    function scrobbleCopy(album) {
-        if (!album?.lastfmScrobbles) return '';
-
-        return `${formatNumber(album.lastfmScrobbles)} album listens in ${album.lastfmPeriodLabel || 'this period'}`;
-    }
-
     function wallDescription(wall) {
-        if (!wall?.stats) return 'Albums ranked from the listening snapshot.';
-
-        const shown = wall.albums?.length || 0;
-        const total = wall.stats.albums || shown;
-
+        const shown = wall.albums.length;
+        const total = wall.stats?.albums || shown;
         return shown < total
-            ? `Showing the top ${formatNumber(shown)} of ${formatNumber(total)} unique albums, ranked by listens.`
-            : `${formatNumber(shown)} unique albums ranked by listens.`;
+            ? `Top ${formatNumber(shown)} of ${formatNumber(total)} albums by plays`
+            : `${formatNumber(shown)} albums by plays`;
     }
 </script>
 
@@ -133,36 +99,37 @@
     <title>listens</title>
 </svelte:head>
 
-<div class="listens-shell transition-all duration-[2000ms] h-full w-full max-w-md space-y-10 sm:max-w-md md:max-w-xl lg:max-w-4xl">
+<div class="listens-shell w-full max-w-md md:max-w-lg">
     <Header />
 
     <section class="listens-header">
-        <div>
-            <h1>Listens</h1>
-            <p>{listeningSummary(stats)}</p>
-        </div>
-
-        {#if data.generatedAt}
-            <p class="snapshot-date">snapshot {formattedDate(data.generatedAt)}</p>
-        {/if}
+        <h1 class="text-2xl font-bold">Listens</h1>
+        <form method="GET" class="year-picker">
+            <label for="listening-year" class="sr-only">Listening year</label>
+            <select id="listening-year" name="year">
+                {#each data.years as year}<option value={year} selected={year === data.selectedYear}>{year}</option>{/each}
+            </select>
+            <button type="submit">View year</button>
+        </form>
     </section>
 
-    <form method="GET" class="year-picker">
-        <label for="listening-year">Listening year</label>
-        <select id="listening-year" name="year">
-            {#each data.years as year}<option value={year} selected={year === data.selectedYear}>{year}</option>{/each}
-        </select>
-        <button type="submit">View year</button>
-    </form>
-    <p class="history-note">{data.historical ? 'Spotify export archive: plays of at least 80 seconds, grouped by Jakarta time. These are reconstructed listens, not exact Last.fm scrobbles. Early years may cover only part of the year.' : 'Live Last.fm history, including a Spotify export repair using an 80-second minimum for the missing 2026 period.'}</p>
+    {#if !data.spotifyArchive && data.generatedAt}
+        <p class="snapshot-date" class:paused={data.stale && !data.manualImport}>
+            {#if data.manualImport}
+                Last.fm export · Through {formattedDate(data.generatedAt)}
+            {:else}
+                {data.stale ? 'Updates paused · Last sync' : 'Last synced'} {formattedDate(data.generatedAt)}
+            {/if}
+        </p>
+    {/if}
 
     {#if stats?.year?.scrobbles}
         <section class="year-panel" aria-label="Selected year listening rhythm">
-            <div class="year-copy">
-                <p>{data.historical ? 'year in review' : 'year to date'}</p>
-                <h2>{formatNumber(stats.year.scrobbles)} listens in {data.selectedYear}</h2>
-                <span>{formatNumber(stats.year.tracks)} unique tracks, {formatNumber(stats.year.artists)} unique artists, {formatNumber(stats.year.albums)} unique albums. {topArtistLine(stats)}</span>
-            </div>
+            <h2>{formatNumber(stats.year.scrobbles)} listens in {data.selectedYear}</h2>
+            <p>{formatNumber(stats.year.tracks)} tracks · {formatNumber(stats.year.artists)} artists · {formatNumber(stats.year.albums)} albums</p>
+            {#if stats.year.topArtist}
+                <p>Most played · {stats.year.topArtist.artistName} ({formatNumber(stats.year.topArtist.scrobbles)})</p>
+            {/if}
 
             <div class="month-bars" aria-label="Monthly listens for the selected year">
                 {#each stats.year.months as month}
@@ -177,35 +144,16 @@
         </section>
     {/if}
 
-    {#if stats?.scrobbles && !data.historical}
+    {#if stats?.scrobbles && !data.spotifyArchive}
         <section class="listening-ledger" aria-label="Listening stats">
-            <div>
-                <strong>{formatNumber(stats.scrobbles)}</strong>
-                <span>{stats.periodLabel} scrobbles</span>
-            </div>
-            <div>
-                <strong>{formatNumber(stats.tracks)}</strong>
-                <span>unique tracks</span>
-            </div>
-            <div>
-                <strong>{formatNumber(stats.artists)}</strong>
-                <span>unique artists</span>
-            </div>
-            <div>
-                <strong>{formatNumber(stats.albums)}</strong>
-                <span>unique albums</span>
-            </div>
+            <h3>{stats.periodLabel}</h3>
+            <p>{formatNumber(stats.scrobbles)} listens · {formatNumber(stats.tracks)} tracks · {formatNumber(stats.artists)} artists · {formatNumber(stats.albums)} albums</p>
         </section>
     {/if}
 
     {#if wallOptions.length > 0}
         <section class="wall-toolbar" aria-label="Album wall controls">
-            <div>
-                <p>album wall</p>
-                <h2>{activeWall?.label}</h2>
-                <span>{wallDescription(activeWall)}</span>
-            </div>
-
+            <h2>Album wall</h2>
             {#if wallOptions.length > 1}
                 <div class="wall-toggle" role="group" aria-label="Album wall period">
                     {#each wallOptions as option}
@@ -220,6 +168,7 @@
                     {/each}
                 </div>
             {/if}
+            <p>{wallDescription(activeWall)}</p>
         </section>
     {/if}
 
@@ -227,15 +176,16 @@
         <section class="listens-board" aria-label={`${activeWall?.label || 'Listening'} album collage`}>
             <aside class="selected-album" aria-live="polite">
                 {#if activeAlbum}
-                    <p class="selected-kicker">{sourceLabel(activeAlbum)}</p>
-                    <h2>{activeAlbum.albumName}</h2>
-                    <p>{artistsFor(activeAlbum)}</p>
-                    {#if activeAlbum.lastfmScrobbles}
-                        <p class="selected-scrobbles">{scrobbleCopy(activeAlbum)}</p>
-                    {/if}
+                    <div class="album-summary">
+                        <h3>{activeAlbum.albumName}</h3>
+                        <p>{artistsFor(activeAlbum)}</p>
+                        <p>{formatNumber(activeAlbum.lastfmScrobbles)} listens</p>
+                        <a href={albumHref(activeAlbum)} target="_blank" rel="noopener noreferrer">
+                            {albumLinkLabel(activeAlbum)} ↗
+                        </a>
+                    </div>
                     {#if activeAlbum.lastfmTopTracks?.length}
                         <div class="selected-track-list">
-                            <p>most played here</p>
                             {#each activeAlbum.lastfmTopTracks as track}
                                 <div>
                                     <span>{track.trackName}</span>
@@ -244,9 +194,6 @@
                             {/each}
                         </div>
                     {/if}
-                    <a href={albumHref(activeAlbum)} target="_blank" rel="noopener noreferrer">
-                        {albumLinkLabel(activeAlbum)}
-                    </a>
                 {/if}
             </aside>
 
@@ -285,19 +232,20 @@
         </section>
     {:else}
         <section class="empty-listens">
-            <h2>No Spotify snapshot yet</h2>
-            <p>Run the Spotify sync after adding your credentials and this becomes the album wall.</p>
+            <p>No albums to show for this period yet</p>
         </section>
     {/if}
+
+    <p class="history-note">
+        {#if data.spotifyArchive}
+            From my Spotify archive · Plays of at least 80 seconds, grouped by Jakarta time. Early years may be incomplete.
+        {:else}
+            From Last.fm{data.selectedYear === 2026 ? ' and a Spotify export covering a gap in 2026' : ''} · Jakarta time
+        {/if}
+    </p>
 </div>
 
 <style>
-    .year-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-    .year-picker select, .year-picker button { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .35rem; padding: .4rem .65rem; }
-    .year-picker select option { color: #111; background: #fff; }
-    .year-picker button { cursor: pointer; }
-    .year-picker :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .history-note { font-size: .8rem; line-height: 1.5; opacity: .8; }
     .listens-shell {
         --surface: #ffffff;
         --surface-soft: #f8fafc;
@@ -321,80 +269,56 @@
         --toggle-selected-text: #050505;
     }
 
-    .listens-header {
+    .listens-shell { color: var(--ink); }
+    .listens-header, .wall-toolbar, .listening-ledger {
         display: flex;
-        align-items: end;
+        flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
-        gap: 1.5rem;
-        border-bottom: 1px solid var(--line);
-        padding-bottom: 1.25rem;
+        gap: .25rem .75rem;
     }
-
-    .listens-header h1 {
-        margin: 0;
-        color: var(--ink);
-        font-size: 2.15rem;
-        line-height: 1;
-    }
-
-    .listens-header p,
-    .snapshot-date,
-    .selected-album p,
-    .empty-listens p {
-        color: var(--muted) !important;
-    }
-
-    .listens-header p {
-        margin: 0.75rem 0 0;
-        max-width: 32rem;
-        line-height: 1.55;
-    }
-
-    .listening-ledger {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.65rem;
-        margin-top: -1.2rem;
-    }
-
-    .year-panel {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
-        gap: 1.25rem;
-        align-items: end;
+    .listens-header { margin-top: 1.75rem; }
+    .year-picker, .wall-toggle { display: flex; gap: .35rem; }
+    .year-picker select, .year-picker button, .wall-toggle button {
         border: 1px solid var(--line);
-        border-radius: 0.5rem;
-        background: linear-gradient(180deg, var(--surface), var(--surface-soft));
-        padding: 1rem;
+        border-radius: .3rem;
+        padding: .375rem .625rem;
+        color: var(--ink) !important;
+        background: var(--surface);
+        font: inherit;
+        font-size: .8125rem;
+        cursor: pointer;
     }
-
-    .year-copy p {
-        margin: 0 0 0.55rem;
-        color: var(--accent) !important;
-        font-size: 0.78rem;
-        letter-spacing: 0;
-        text-transform: uppercase;
+    .year-picker button:hover, .wall-toggle button:hover { border-color: var(--muted); }
+    .wall-toggle button.active-wall {
+        background: var(--toggle-selected-bg);
+        color: var(--toggle-selected-text) !important;
+        border-color: var(--toggle-selected-bg);
     }
-
-    .year-copy h2 {
-        margin: 0;
-        color: var(--ink);
-        font-size: 1.55rem;
-        line-height: 1.12;
-    }
-
-    .year-copy span {
-        display: block;
-        margin-top: 0.65rem;
+    .snapshot-date, .year-panel p, .listening-ledger p, .wall-toolbar p,
+    .album-summary p, .history-note, .empty-listens p {
         color: var(--muted) !important;
-        line-height: 1.45;
+        font-size: .8125rem;
+        line-height: 1.5;
     }
-
+    .snapshot-date { margin-top: .25rem; }
+    .paused::before {
+        content: '';
+        display: inline-block;
+        width: .4rem;
+        height: .55rem;
+        margin-right: .3rem;
+        border-inline: 2px solid var(--accent);
+    }
+    .year-panel { margin: 1.25rem 0 .75rem; }
+    h2 { font-size: 1.125rem; line-height: 1.375; font-weight: 600; }
+    .listening-ledger { border-block: 1px solid var(--line); padding: .625rem 0; }
     .month-bars {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(1.75rem, 1fr));
-        gap: 0.42rem;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: .2rem;
         align-items: end;
+        margin-top: .5rem;
     }
 
     .month-bar {
@@ -430,171 +354,30 @@
         text-transform: uppercase;
     }
 
-    .listening-ledger div {
-        border: 1px solid var(--line);
-        border-radius: 0.45rem;
-        background: linear-gradient(180deg, var(--surface), var(--surface-soft));
-        padding: 0.75rem 0.85rem;
-    }
-
-    .listening-ledger strong,
-    .listening-ledger span {
-        display: block;
-        color: var(--ink) !important;
-    }
-
-    .listening-ledger strong {
-        font-size: 1.35rem;
-        line-height: 1;
-    }
-
-    .listening-ledger span {
-        margin-top: 0.35rem;
-        color: var(--muted) !important;
-        font-size: 0.76rem;
-        letter-spacing: 0;
-        text-transform: uppercase;
-    }
-
-    .wall-toolbar {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 1rem;
-        border-bottom: 1px solid var(--line);
-        padding-bottom: 0.9rem;
-    }
-
-    .wall-toolbar p {
-        margin: 0 0 0.35rem;
-        color: var(--accent) !important;
-        font-size: 0.78rem;
-        letter-spacing: 0;
-        text-transform: uppercase;
-    }
-
-    .wall-toolbar h2 {
-        margin: 0;
-        color: var(--ink);
-        font-size: 1.2rem;
-        line-height: 1.15;
-    }
-
-    .wall-toolbar span {
-        display: block;
-        margin-top: 0.35rem;
-        color: var(--muted) !important;
-        font-size: 0.82rem;
-    }
-
-    .wall-toggle {
-        display: inline-flex;
-        flex: 0 0 auto;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 0.45rem;
-        background: var(--surface);
-    }
-
-    .wall-toggle button {
-        border: 0;
-        border-left: 1px solid var(--line);
-        background: transparent;
-        color: var(--muted) !important;
-        cursor: pointer;
-        font: inherit;
-        font-size: 0.78rem;
-        line-height: 1;
-        padding: 0.62rem 0.78rem;
-        transition: background 0.16s ease, color 0.16s ease;
-    }
-
-    .wall-toggle button:first-child {
-        border-left: 0;
-    }
-
-    .wall-toggle button:hover,
-    .wall-toggle button:focus-visible {
-        background: var(--surface-soft);
-        color: var(--ink) !important;
-        outline: none;
-    }
-
-    .wall-toggle button.active-wall {
-        background: var(--toggle-selected-bg);
-        color: var(--toggle-selected-text) !important;
-    }
-
-    .wall-toggle button.active-wall:hover,
-    .wall-toggle button.active-wall:focus-visible {
-        background: var(--toggle-selected-bg);
-        color: var(--toggle-selected-text) !important;
-    }
-
-    .snapshot-date {
-        flex: 0 0 auto;
-        margin: 0;
-        font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 0;
-    }
-
-    .listens-board {
-        display: grid;
-        grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
-        gap: 1.25rem;
-        align-items: start;
-    }
-
+    .wall-toolbar { margin: 1.5rem 0 .75rem; }
+    .wall-toolbar p { flex-basis: 100%; }
+    .listens-board { min-width: 0; }
     .selected-album {
         position: sticky;
-        top: 2rem;
+        top: max(.5rem, env(safe-area-inset-top));
+        z-index: 12;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: .75rem;
+        padding: .75rem;
+        margin-bottom: .75rem;
+        align-items: center;
         border: 1px solid var(--line);
-        border-radius: 0.5rem;
-        background: linear-gradient(180deg, var(--surface), var(--surface-soft));
-        box-shadow: 0 18px 44px -34px var(--shadow);
-        padding: 1rem;
+        border-radius: .375rem;
+        background: var(--surface);
+        box-shadow: 0 6px 12px -10px var(--shadow);
+        max-height: 42vh;
+        overflow: auto;
     }
-
-    .selected-kicker {
-        margin: 0 0 0.65rem;
-        color: var(--accent) !important;
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0;
-    }
-
-    .selected-album h2 {
-        margin: 0;
-        color: var(--ink);
-        font-size: 1.35rem;
-        line-height: 1.18;
-    }
-
-    .selected-album p {
-        margin: 0.65rem 0 1rem;
-        line-height: 1.45;
-    }
-
-    .selected-album .selected-scrobbles {
-        margin-top: -0.35rem;
-        color: var(--accent) !important;
-        font-size: 0.82rem;
-    }
-
-    .selected-track-list {
-        border-block: 1px solid var(--line);
-        margin: 1rem 0;
-        padding: 0.75rem 0;
-    }
-
-    .selected-track-list p {
-        margin: 0 0 0.55rem;
-        color: var(--muted) !important;
-        font-size: 0.72rem;
-        letter-spacing: 0;
-        text-transform: uppercase;
-    }
+    .album-summary { overflow-wrap: anywhere; }
+    .album-summary h3 { font-size: 1rem; line-height: 1.25; font-weight: 600; }
+    .album-summary a { font-size: .8125rem; }
+    .selected-track-list { min-width: 0; }
 
     .selected-track-list div {
         display: grid;
@@ -632,8 +415,8 @@
 
     .album-wall {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
-        gap: 0.34rem;
+        grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+        gap: .25rem;
         align-items: start;
     }
 
@@ -712,82 +495,14 @@
         line-height: 1.2;
     }
 
-    .empty-listens {
-        border: 1px dashed var(--line);
-        border-radius: 0.5rem;
-        padding: 1.25rem;
-    }
-
-    .empty-listens h2 {
-        margin: 0 0 0.5rem;
-        color: var(--ink);
-        font-size: 1.25rem;
-    }
-
-    .empty-listens p {
-        margin: 0;
-        line-height: 1.5;
-    }
-
-    @media (max-width: 760px) {
-        .listens-header,
-        .listens-board {
-            display: block;
-        }
-
-        .listening-ledger {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            margin-top: -0.75rem;
-        }
-
-        .year-panel {
-            grid-template-columns: 1fr;
-        }
-
-        .wall-toolbar {
-            display: block;
-        }
-
-        .wall-toggle {
-            display: flex;
-            width: 100%;
-            margin-top: 0.85rem;
-        }
-
-        .wall-toggle button {
-            flex: 1 1 0;
-        }
-
-        .snapshot-date {
-            margin-top: 1rem;
-        }
-
-        .selected-album {
-            position: sticky;
-            top: max(0.65rem, env(safe-area-inset-top));
-            z-index: 12;
-            margin-bottom: 1rem;
-            max-height: min(52vh, 26rem);
-            overflow: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .selected-album h2 {
-            font-size: 1.2rem;
-        }
-
-        .selected-album p {
-            margin-block: 0.55rem 0.8rem;
-        }
-
-        .selected-track-list {
-            margin: 0.75rem 0;
-            padding: 0.65rem 0;
-        }
-
-        .album-wall {
-            grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
-        }
+    .history-note, .empty-listens { margin-top: 1rem; }
+    @media (max-width: 540px) {
+        .month-bar > span:last-child { font-size: .625rem; text-transform: none; }
+        .wall-toggle button { padding-inline: .5rem; }
+        .selected-album { gap: .5rem; padding: .5rem; }
+        .album-summary h3 { font-size: .9375rem; }
+        .selected-track-list div { gap: .25rem; font-size: .75rem; }
+        figcaption { display: none !important; }
     }
 
     @media (hover: none) {

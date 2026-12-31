@@ -59,11 +59,11 @@
 <svelte:head>
     <title>kalkalkal.xyz</title>
 </svelte:head>
-<div bind:this={homepageContent} class="homepage-content transition-all duration-[2000ms] h-full w-full sm:space-y-15 max-w-md space-y-10  sm:max-w-md md:max-w-lg lg:max-w-lg ">
+<div bind:this={homepageContent} class="homepage-content transition-all duration-[2000ms] h-full w-full max-w-md space-y-7 md:max-w-lg">
     <Header />
     <div class="flex h-full w-full max-w-lg flex-col items-start">
-        <div class="flex flex-col space-y-5">
-            <h1 class="whitespace-nowrap text-[clamp(1.25rem,6.2vw,1.5rem)] font-bold sm:text-3xl">Muhammad Yusuf Haikal</h1>
+        <div class="flex flex-col space-y-3">
+            <h1 class="whitespace-nowrap text-[clamp(1.25rem,6.2vw,1.5rem)] font-bold">Muhammad Yusuf Haikal</h1>
             <a class="w-fit text-slate-300" href="mailto:yusufhaikaln7@gmail.com">yusufhaikaln7@gmail.com</a>
             <p class="text-slate-500">Jakarta, Indonesia</p>
             <div class="flex h-full w-full max-w-lg flex-col items-start space-y-4">
